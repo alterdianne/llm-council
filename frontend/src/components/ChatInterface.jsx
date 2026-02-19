@@ -5,6 +5,13 @@ import Stage2 from './Stage2';
 import Stage3 from './Stage3';
 import './ChatInterface.css';
 
+const SUGGESTION_CHIPS = [
+  "Compare the pros and cons of microservices vs monoliths",
+  "Explain quantum computing to a 10-year-old",
+  "What are the most promising renewable energy technologies?",
+  "Help me understand the trolley problem and its implications",
+];
+
 export default function ChatInterface({
   conversation,
   onSendMessage,
@@ -37,12 +44,51 @@ export default function ChatInterface({
     }
   };
 
-  if (!conversation) {
+  const handleSuggestionClick = (suggestion) => {
+    setInput(suggestion);
+  };
+
+  const showEmptyState = !conversation || conversation.messages.length === 0;
+
+  if (showEmptyState) {
     return (
       <div className="chat-interface">
-        <div className="empty-state">
-          <h2>Welcome to LLM Council</h2>
-          <p>Create a new conversation to get started</p>
+        <div className="empty-state-centered">
+          <h2>What would you like to ask the Council?</h2>
+          <div className="suggestion-chips">
+            {SUGGESTION_CHIPS.map((chip, i) => (
+              <button
+                key={i}
+                className="suggestion-chip"
+                onClick={() => handleSuggestionClick(chip)}
+              >
+                {chip}
+              </button>
+            ))}
+          </div>
+          <form className="input-form input-form-centered" onSubmit={handleSubmit}>
+            <div className="input-wrapper">
+              <textarea
+                className="message-input"
+                placeholder="Ask your question..."
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                onKeyDown={handleKeyDown}
+                disabled={isLoading}
+                rows={2}
+              />
+              <button
+                type="submit"
+                className="send-button"
+                disabled={!input.trim() || isLoading}
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+            </div>
+          </form>
         </div>
       </div>
     );
@@ -51,13 +97,8 @@ export default function ChatInterface({
   return (
     <div className="chat-interface">
       <div className="messages-container">
-        {conversation.messages.length === 0 ? (
-          <div className="empty-state">
-            <h2>Start a conversation</h2>
-            <p>Ask a question to consult the LLM Council</p>
-          </div>
-        ) : (
-          conversation.messages.map((msg, index) => (
+        <div className="messages-content">
+          {conversation.messages.map((msg, index) => (
             <div key={index} className="message-group">
               {msg.role === 'user' ? (
                 <div className="user-message">
@@ -107,39 +148,44 @@ export default function ChatInterface({
                 </div>
               )}
             </div>
-          ))
-        )}
+          ))}
 
-        {isLoading && (
-          <div className="loading-indicator">
-            <div className="spinner"></div>
-            <span>Consulting the council...</span>
-          </div>
-        )}
+          {isLoading && (
+            <div className="loading-indicator">
+              <div className="spinner"></div>
+              <span>Consulting the council...</span>
+            </div>
+          )}
 
-        <div ref={messagesEndRef} />
+          <div ref={messagesEndRef} />
+        </div>
       </div>
 
-      {conversation.messages.length === 0 && (
+      <div className="input-area">
         <form className="input-form" onSubmit={handleSubmit}>
-          <textarea
-            className="message-input"
-            placeholder="Ask your question... (Shift+Enter for new line, Enter to send)"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            onKeyDown={handleKeyDown}
-            disabled={isLoading}
-            rows={3}
-          />
-          <button
-            type="submit"
-            className="send-button"
-            disabled={!input.trim() || isLoading}
-          >
-            Send
-          </button>
+          <div className="input-wrapper">
+            <textarea
+              className="message-input"
+              placeholder="Ask your question..."
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyDown={handleKeyDown}
+              disabled={isLoading}
+              rows={2}
+            />
+            <button
+              type="submit"
+              className="send-button"
+              disabled={!input.trim() || isLoading}
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+          </div>
         </form>
-      )}
+      </div>
     </div>
   );
 }

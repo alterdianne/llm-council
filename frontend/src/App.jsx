@@ -58,9 +58,26 @@ function App() {
   };
 
   const handleSendMessage = async (content) => {
-    if (!currentConversationId) return;
-
     setIsLoading(true);
+
+    // Auto-create a conversation if none is selected
+    let convId = currentConversationId;
+    if (!convId) {
+      try {
+        const newConv = await api.createConversation();
+        convId = newConv.id;
+        setConversations((prev) => [
+          { id: newConv.id, created_at: newConv.created_at, message_count: 0 },
+          ...prev,
+        ]);
+        setCurrentConversationId(newConv.id);
+        setCurrentConversation({ id: newConv.id, messages: [] });
+      } catch (error) {
+        console.error('Failed to create conversation:', error);
+        setIsLoading(false);
+        return;
+      }
+    }
     try {
       // Optimistically add user message to UI
       const userMessage = { role: 'user', content };
@@ -90,7 +107,7 @@ function App() {
       }));
 
       // Send message with streaming
-      await api.sendMessageStream(currentConversationId, content, (eventType, event) => {
+      await api.sendMessageStream(convId, content, (eventType, event) => {
         switch (eventType) {
           case 'stage1_start':
             setCurrentConversation((prev) => {
