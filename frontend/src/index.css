@@ -1,5 +1,28 @@
+/* ===== DESIGN TOKENS ===== */
 :root {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  --purple: #5B5BF0;
+  --purple-dark: #4A4AD0;
+  --purple-light: #7B7BFF;
+  --coral: #FF6B47;
+  --coral-light: #FF8A6A;
+  --cream: #FAF5F0;
+  --cream-dark: #F0E8E0;
+  --white: #FFFFFF;
+  --dark: #2D2D2D;
+  --dark-muted: #555555;
+
+  --glass-bg: rgba(255, 255, 255, 0.07);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --glass-blur: 28px;
+
+  --card-glass-bg: rgba(255, 255, 255, 0.65);
+  --card-glass-border: rgba(255, 255, 255, 0.5);
+  --card-glass-blur: 20px;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --entrance-duration: 0.7s;
+
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   line-height: 1.5;
   font-weight: 400;
 
@@ -19,7 +42,10 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background: #f5f5f5;
+  background: var(--purple);
+  background-image:
+    radial-gradient(ellipse 65% 55% at 25% 35%, rgba(130, 140, 255, 0.5) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 35% at 80% 70%, rgba(70, 50, 190, 0.45) 0%, transparent 55%);
 }
 
 #root {
@@ -28,7 +54,47 @@ body {
   overflow: hidden;
 }
 
-/* Global markdown styling */
+/* ===== FLOATING SHAPE ANIMATIONS ===== */
+@keyframes float1 {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33% { transform: translateY(-18px) rotate(5deg); }
+  66% { transform: translateY(8px) rotate(-3deg); }
+}
+
+@keyframes float2 {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-25px) rotate(-8deg); }
+}
+
+@keyframes float3 {
+  0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+  50% { transform: translateY(-15px) rotate(12deg) scale(1.03); }
+}
+
+/* ===== ENTRANCE ANIMATIONS ===== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shapeSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+}
+
+/* ===== GLOBAL MARKDOWN STYLING ===== */
 .markdown-content {
   padding: 12px;
 }
@@ -70,17 +136,17 @@ body {
 }
 
 .markdown-content pre {
-  background: #f5f5f5;
+  background: var(--cream-dark);
   padding: 12px;
-  border-radius: 4px;
+  border-radius: 8px;
   overflow-x: auto;
   margin: 0 0 12px 0;
 }
 
 .markdown-content code {
-  background: #f5f5f5;
+  background: var(--cream-dark);
   padding: 2px 6px;
-  border-radius: 3px;
+  border-radius: 4px;
   font-family: monospace;
   font-size: 0.9em;
 }
@@ -93,6 +159,13 @@ body {
 .markdown-content blockquote {
   margin: 0 0 12px 0;
   padding-left: 16px;
-  border-left: 4px solid #ddd;
-  color: #666;
+  border-left: 4px solid var(--purple-light);
+  color: var(--dark-muted);
+}
+
+/* ===== UTILITY CLASSES ===== */
+.brand-accent {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
 }

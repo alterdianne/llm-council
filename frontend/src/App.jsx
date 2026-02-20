@@ -183,6 +183,7 @@ function App() {
 
   return (
     <div className="app">
+      <div className="floating-shape-3" />
       <Sidebar
         conversations={conversations}
         currentConversationId={currentConversationId}

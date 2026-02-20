@@ -1,25 +1,28 @@
 .stage3 {
-  background: #f0fff0;
-  border-color: #c8e6c8;
+  background: var(--card-glass-bg);
+  border-color: var(--card-glass-border);
+  border-left: 3px solid var(--coral);
 }
 
 .final-response {
-  background: #ffffff;
-  padding: 20px;
-  border-radius: 6px;
-  border: 1px solid #c8e6c8;
+  background: var(--white);
+  padding: 24px;
+  border-radius: 16px;
+  border: 1px solid var(--cream-dark);
 }
 
 .chairman-label {
-  color: #2d8a2d;
-  font-size: 12px;
-  font-family: monospace;
+  color: var(--coral);
+  font-size: 11px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
   margin-bottom: 12px;
-  font-weight: 600;
 }
 
 .final-text {
-  color: #333;
+  color: var(--dark);
   line-height: 1.7;
   font-size: 15px;
 }

@@ -41,8 +41,9 @@ export default function ChatInterface({
     return (
       <div className="chat-interface">
         <div className="empty-state">
-          <h2>Welcome to LLM Council</h2>
-          <p>Create a new conversation to get started</p>
+          <p className="empty-state-label">LLM Deliberation System</p>
+          <h2>Welcome to the <span className="brand-accent">Council</span></h2>
+          <p>Create a new conversation to begin a multi-model deliberation</p>
         </div>
       </div>
     );
@@ -53,8 +54,8 @@ export default function ChatInterface({
       <div className="messages-container">
         {conversation.messages.length === 0 ? (
           <div className="empty-state">
-            <h2>Start a conversation</h2>
-            <p>Ask a question to consult the LLM Council</p>
+            <h2>Ask a <span className="brand-accent">question</span></h2>
+            <p>Your query will be deliberated by the full LLM council</p>
           </div>
         ) : (
           conversation.messages.map((msg, index) => (

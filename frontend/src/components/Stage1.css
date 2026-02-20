@@ -1,16 +1,21 @@
 .stage {
   margin: 24px 0;
-  padding: 20px;
-  background: #fafafa;
-  border-radius: 8px;
-  border: 1px solid #e0e0e0;
+  padding: 24px;
+  background: var(--card-glass-bg);
+  backdrop-filter: blur(var(--card-glass-blur));
+  -webkit-backdrop-filter: blur(var(--card-glass-blur));
+  border-radius: 20px;
+  border: 1px solid var(--card-glass-border);
+  animation: fadeInUp 0.5s var(--ease-out-expo) both;
 }
 
 .stage-title {
   margin: 0 0 16px 0;
-  color: #333;
+  color: var(--dark);
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 700;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: -0.01em;
 }
 
 .tabs {
@@ -21,45 +26,47 @@
 }
 
 .tab {
-  padding: 8px 16px;
-  background: #ffffff;
-  border: 1px solid #d0d0d0;
-  border-radius: 6px 6px 0 0;
-  color: #666;
+  padding: 8px 18px;
+  background: rgba(91, 91, 240, 0.06);
+  border: 1px solid rgba(91, 91, 240, 0.12);
+  border-radius: 40px;
+  color: var(--dark-muted);
   cursor: pointer;
-  font-size: 14px;
-  transition: all 0.2s;
+  font-size: 13px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 500;
+  transition: all 0.2s var(--ease-out-expo);
 }
 
 .tab:hover {
-  background: #f0f0f0;
-  color: #333;
-  border-color: #4a90e2;
+  background: rgba(91, 91, 240, 0.12);
+  color: var(--purple);
+  border-color: rgba(91, 91, 240, 0.25);
 }
 
 .tab.active {
-  background: #ffffff;
-  color: #4a90e2;
-  border-color: #4a90e2;
-  border-bottom-color: #ffffff;
+  background: var(--purple);
+  color: var(--white);
+  border-color: var(--purple);
   font-weight: 600;
 }
 
 .tab-content {
-  background: #ffffff;
-  padding: 16px;
-  border-radius: 6px;
-  border: 1px solid #e0e0e0;
+  background: var(--white);
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid var(--cream-dark);
 }
 
 .model-name {
-  color: #888;
+  color: var(--dark-muted);
   font-size: 12px;
   margin-bottom: 12px;
   font-family: monospace;
+  opacity: 0.6;
 }
 
 .response-text {
-  color: #333;
+  color: var(--dark);
   line-height: 1.6;
 }
