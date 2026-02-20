@@ -35,9 +35,9 @@
 
 .new-conversation-btn {
   width: 100%;
-  padding: 12px;
-  background: var(--coral);
-  border: none;
+  padding: 13px;
+  background: transparent;
+  border: 1px solid var(--white);
   border-radius: 40px;
   color: var(--white);
   cursor: pointer;
@@ -49,7 +49,7 @@
 }
 
 .new-conversation-btn:hover {
-  background: var(--coral-light);
+  background: rgba(255, 255, 255, 0.12);
   transform: translateY(-1px);
 }
 
