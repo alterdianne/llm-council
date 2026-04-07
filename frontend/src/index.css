@@ -1,7 +1,43 @@
 :root {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  /* Mars color palette */
+  --mars-bg-deep: #0d0a0e;
+  --mars-bg-mid: #1a0f0f;
+  --mars-rust: #8b3a2a;
+  --mars-dust: #c4623a;
+  --mars-amber: #e8943a;
+  --mars-amber-glow: rgba(232, 148, 58, 0.3);
+  --mars-gold: #ffd475;
+  --mars-text: #e8ddd0;
+  --mars-text-muted: #9a8b7a;
+  --mars-text-dim: #6b5c4d;
+
+  /* Glass tokens */
+  --glass-bg: rgba(255, 255, 255, 0.04);
+  --glass-bg-hover: rgba(255, 255, 255, 0.08);
+  --glass-bg-active: rgba(232, 148, 58, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-border-hover: rgba(255, 255, 255, 0.15);
+  --glass-border-active: rgba(232, 148, 58, 0.3);
+  --glass-blur: 16px;
+
+  /* Typography */
+  --font-display: 'Orbitron', sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+
+  /* Spacing & radius */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s ease;
+  --transition-slow: 0.4s ease-out;
+
+  font-family: var(--font-body);
   line-height: 1.5;
   font-weight: 400;
+  color: var(--mars-text);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -19,13 +55,116 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background: #f5f5f5;
+  background: var(--mars-bg-deep);
+  color: var(--mars-text);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Mars atmosphere gradient */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 120%, rgba(139, 58, 42, 0.25) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 80%, rgba(196, 98, 58, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 20% 20%, rgba(232, 148, 58, 0.04) 0%, transparent 40%);
+}
+
+/* CSS star field */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  animation: twinkle 6s ease-in-out infinite alternate;
+  box-shadow:
+    120px 40px 0 0.5px rgba(255,255,255,0.6),
+    340px 80px 0 0.5px rgba(255,255,255,0.4),
+    560px 30px 0 0.5px rgba(255,255,255,0.7),
+    780px 60px 0 0.5px rgba(255,255,255,0.3),
+    950px 45px 0 0.5px rgba(255,255,255,0.5),
+    200px 150px 0 0.5px rgba(255,255,255,0.4),
+    450px 180px 0 0.5px rgba(255,255,255,0.6),
+    700px 140px 0 1px rgba(255,255,255,0.5),
+    880px 170px 0 0.5px rgba(255,255,255,0.3),
+    1100px 120px 0 0.5px rgba(255,255,255,0.5),
+    80px 260px 0 0.5px rgba(255,255,255,0.5),
+    300px 290px 0 1px rgba(255,255,255,0.4),
+    520px 250px 0 0.5px rgba(255,255,255,0.6),
+    750px 280px 0 0.5px rgba(255,255,255,0.3),
+    1000px 240px 0 0.5px rgba(255,255,255,0.5),
+    150px 370px 0 0.5px rgba(255,255,255,0.7),
+    400px 400px 0 0.5px rgba(255,255,255,0.3),
+    620px 360px 0 1px rgba(255,255,255,0.5),
+    850px 390px 0 0.5px rgba(255,255,255,0.4),
+    1050px 350px 0 0.5px rgba(255,255,255,0.6),
+    60px 480px 0 0.5px rgba(255,255,255,0.4),
+    280px 510px 0 0.5px rgba(255,255,255,0.5),
+    500px 470px 0 0.5px rgba(255,255,255,0.3),
+    720px 500px 0 1px rgba(255,255,255,0.6),
+    940px 460px 0 0.5px rgba(255,255,255,0.4),
+    180px 590px 0 0.5px rgba(255,255,255,0.5),
+    430px 620px 0 0.5px rgba(255,255,255,0.7),
+    660px 580px 0 0.5px rgba(255,255,255,0.3),
+    900px 610px 0 0.5px rgba(255,255,255,0.5),
+    1120px 570px 0 0.5px rgba(255,255,255,0.4),
+    100px 700px 0 1px rgba(255,255,255,0.4),
+    350px 730px 0 0.5px rgba(255,255,255,0.6),
+    580px 690px 0 0.5px rgba(255,255,255,0.3),
+    820px 720px 0 0.5px rgba(255,255,255,0.5),
+    1080px 680px 0 0.5px rgba(255,255,255,0.4);
 }
 
 #root {
   height: 100vh;
   width: 100vw;
   overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+/* Glass panel utility */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+}
+
+/* Global keyframes */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 8px var(--mars-amber-glow); }
+  50% { box-shadow: 0 0 20px var(--mars-amber-glow); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes orbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
 }
 
 /* Global markdown styling */
@@ -48,6 +187,7 @@ body {
 .markdown-content h5,
 .markdown-content h6 {
   margin: 16px 0 8px 0;
+  color: var(--mars-text);
 }
 
 .markdown-content h1:first-child,
@@ -70,15 +210,16 @@ body {
 }
 
 .markdown-content pre {
-  background: #f5f5f5;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--glass-border);
   padding: 12px;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   overflow-x: auto;
   margin: 0 0 12px 0;
 }
 
 .markdown-content code {
-  background: #f5f5f5;
+  background: rgba(255, 255, 255, 0.06);
   padding: 2px 6px;
   border-radius: 3px;
   font-family: monospace;
@@ -93,6 +234,6 @@ body {
 .markdown-content blockquote {
   margin: 0 0 12px 0;
   padding-left: 16px;
-  border-left: 4px solid #ddd;
-  color: #666;
+  border-left: 4px solid var(--mars-amber);
+  color: var(--mars-text-muted);
 }
